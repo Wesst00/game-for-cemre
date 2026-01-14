@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Kalbi Yakala 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+.game{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    width:300px;
+}
+#heart{
+    font-size:40px;
+    position:absolute;
+    cursor:pointer;
+    user-select:none;
+}
+.score{
+    font-size:18px;
+    margin-bottom:10px;
+}
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    animation:fall 3s linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-10px)}
+    to{transform:translateY(100vh)}
+}
+</style>
+</head>
+<body>
+
+<div class="game" id="box">
+    <h2>Cemre 💖</h2>
+    <p>Kalbi yakala 😏</p>
+    <div class="score">Puan: <span id="score">0</span></div>
+</div>
+
+<div id="heart">💗</div>
+
+<script>
+const heart=document.getElementById("heart");
+const scoreEl=document.getElementById("score");
+const box=document.getElementById("box");
+let score=0;
+
+function moveHeart(){
+    heart.style.left=Math.random()*(window.innerWidth-50)+"px";
+    heart.style.top=Math.random()*(window.innerHeight-50)+"px";
+}
+moveHeart();
+
+heart.addEventListener("click",()=>{
+    score++;
+    scoreEl.textContent=score;
+    moveHeart();
+
+    if(score===5){
+        win();
+    }
+});
+
+function win(){
+    box.innerHTML="<h2>🎉 Kazandın 🎉</h2><p>Kalbimi yakaladın 😎💖<br>Artık çıkıyoruz 😉</p>";
+    heart.remove();
+
+    for(let i=0;i<120;i++){
+        const c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
